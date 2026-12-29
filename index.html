@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chaorui Zhu is an Artificial Intelligence Engineering student at Penn State. Explore his education, research, and experience.">
+  <title>Chaorui Zhu | Academic Homepage</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f8f7f2;
+      --ink: #192c26;
+      --muted: #4b5b54;
+      --accent: #285343;
+      --line: #d9ded3;
+      --wash: #e5ebdb;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.65 var(--sans);
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: .24em;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 80px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset: 12px auto auto 12px;
+      z-index: 1;
+      padding: 8px 12px;
+      transform: translateY(-160%);
+      background: var(--background);
+    }
+
+    .skip-link:focus { transform: none; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner, .brand, .site-nav, .hero-links, .contact-links {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      min-height: 77px;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+
+    .brand {
+      gap: 11px;
+      color: var(--ink);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font: 1rem var(--serif);
+    }
+
+    .site-nav { gap: clamp(16px, 3vw, 36px); }
+
+    .site-nav a {
+      color: var(--muted);
+      font-size: .9rem;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover { text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(225px, 340px);
+      align-items: center;
+      gap: clamp(48px, 8vw, 110px);
+      padding-block: clamp(56px, 8vw, 104px);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 17px;
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #67865d;
+    }
+
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+
+    h1 { font-size: clamp(3.2rem, 6vw, 5.75rem); }
+
+    .role {
+      margin-top: 14px;
+      color: var(--accent);
+      font-size: clamp(1rem, 1.8vw, 1.24rem);
+      font-weight: 600;
+    }
+
+    .intro {
+      max-width: 45ch;
+      margin-top: 19px;
+      color: var(--muted);
+      font-size: 1.045rem;
+    }
+
+    .hero-links, .contact-links {
+      flex-wrap: wrap;
+      gap: 14px 24px;
+    }
+
+    .hero-links { margin-top: 27px; }
+
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .primary-link:hover { background: var(--ink); }
+
+    .portrait {
+      margin: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--wash);
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 6;
+      object-fit: cover;
+      object-position: center 44%;
+      border-radius: 4px;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      gap: 24px 54px;
+      padding-block: 37px 45px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 20px;
+    }
+
+    .section h2 { font-size: clamp(2.05rem, 4vw, 3rem); }
+
+    .entry {
+      padding-block: 19px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .entry:first-child { padding-top: 3px; }
+    .entry:last-child { padding-bottom: 0; border-bottom: 0; }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2px 18px;
+      flex-wrap: wrap;
+    }
+
+    .entry h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: .86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail { margin-top: 4px; color: var(--accent); }
+
+    .entry p + p {
+      max-width: 62ch;
+      margin-top: 7px;
+      color: var(--muted);
+    }
+
+    .contact-links { align-self: start; padding-top: 5px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 48px); }
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(160px, 32%);
+        gap: 28px;
+      }
+
+      .section { gap: 20px 30px; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 40px); }
+      .header-inner {
+        flex-wrap: wrap;
+        padding-block: 13px;
+      }
+
+      .site-nav { gap: 16px; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding-block: 40px; }
+      .portrait { width: min(100%, 265px); }
+      .section { grid-template-columns: minmax(0, 1fr); padding-block: 28px 34px; }
+    }
+
+    @media print {
+      :root { --background: #fff; --ink: #000; --muted: #333; }
+      .site-header, .skip-link, .portrait, .hero-links { display: none; }
+      .wrap { width: 100%; }
+      .hero, .section { display: block; padding-block: 14px; }
+      .section h2 { margin-bottom: 10px; }
+      .entry { break-inside: avoid; padding-block: 10px; }
+      h1 { font-size: 34pt; }
+      .section h2 { font-size: 22pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">CZ</span> Chaorui Zhu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="eyebrow">Penn State · University Park, PA</p>
+        <h1 id="name">Chaorui Zhu</h1>
+        <p class="role">Artificial Intelligence Engineering undergraduate</p>
+        <p class="intro">I go by Karl. I’ve worked on energy-efficient drone delivery research and reviewed a technical book on parallel programming.</p>
+        <div class="hero-links">
+          <a class="primary-link" href="mailto:cjz5456@psu.edu">Email me <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ChaoruiZhu">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="sources/selfie_pic.jpg" width="775" height="962" alt="Chaorui Zhu standing on a bridge">
+      </figure>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <div>
+        <article class="entry">
+          <div class="entry-header">
+            <h3>The Pennsylvania State University</h3>
+            <span class="date">Jan 2026 – May 2029 (expected)</span>
+          </div>
+          <p class="detail">B.S. in Artificial Intelligence Engineering · GPA 3.94</p>
+        </article>
+        <article class="entry">
+          <div class="entry-header">
+            <h3>University of Toronto</h3>
+            <span class="date">Jul – Aug 2025</span>
+          </div>
+          <p class="detail">Exchange student, International Program</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <div>
+        <article class="entry">
+          <div class="entry-header">
+            <h3>Technical Reviewer · Manning Publications</h3>
+            <span class="date">May 2026</span>
+          </div>
+          <p class="detail"><cite>Grokking Parallel Programming</cite></p>
+          <p>Reviewed the full manuscript and gave the authors detailed recommendations for revision.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-header">
+            <h3>Research Assistant · Lanzhou Jiaotong University</h3>
+            <span class="date">Feb – Jul 2025</span>
+          </div>
+          <p class="detail">Energy-efficient drone delivery</p>
+          <p>Synthesized research on drone delivery and energy efficiency and helped develop the project website. The project won second prize in the Gansu Provincial College Student Transportation Science and Technology Competition.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-header">
+            <h3>Debate Team Captain · Lanzhou Jiaotong University</h3>
+            <span class="date">Sep 2024 – Sep 2025</span>
+          </div>
+          <p class="detail">Debate Society</p>
+          <p>Captained a championship-winning team, trained teammates, and received the 2025 Best Debater Award.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-header">
+            <h3>Student Instructor · Chengdu Aerospace High School</h3>
+            <span class="date">Mar – Jun 2021</span>
+          </div>
+          <p class="detail">Calligraphy and Writing</p>
+          <p>Taught Chinese calligraphy and composition and developed lessons in four script styles.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="section" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <div class="contact-links">
+        <a href="mailto:cjz5456@psu.edu">cjz5456@psu.edu</a>
+        <a href="https://github.com/ChaoruiZhu">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
